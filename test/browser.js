@@ -1,3 +1,5 @@
+import { mkdir } from "node:fs/promises";
+await mkdir(".scratch/session-browser/tmp", { recursive: true });
 import { chromium } from "@playwright/test";
 
 import assert from "node:assert/strict";
@@ -22,6 +24,7 @@ try {
 
   await page.locator("#royalty-net").filter({ hasText: "€" }).waitFor();
 
+  await page.locator("#lang-en").click();
   await page.waitForFunction(() =>
     document
       .querySelector("#offline-status")
@@ -72,7 +75,7 @@ try {
   await page.locator("#salary").fill("2000");
 
   await page.screenshot({
-    path: ".scratch/session-build/tmp/mobile.png",
+    path: ".scratch/session-browser/tmp/mobile.png",
     fullPage: true,
   });
 
@@ -88,7 +91,7 @@ try {
   }
 
   await page.screenshot({
-    path: ".scratch/session-build/tmp/desktop.png",
+    path: ".scratch/session-browser/tmp/desktop.png",
     fullPage: true,
   });
 

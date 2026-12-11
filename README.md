@@ -25,8 +25,12 @@ Enable GitHub Pages with GitHub Actions as its source. Push to `main`. The workf
 
 ## Calculation scope
 
-The app assumes a Latvian non-pensioner employee with a submitted tax book, no dependants, and a steady salary for all 12 months. It supports 2026 and 2027, from the full-time minimum salary to the EUR 105,300 annual taxable employment-pay ceiling. It includes taxable insurance excess, averaged over 12 months. It does not model sick leave, bonuses, other income or exact vacation dates.
+The app assumes a Latvian non-pensioner employee with a submitted tax book, no dependants, and a steady salary for all 12 months. It supports 2026 and 2027, from the full-time minimum salary, including salaries above EUR 105,300 per year. Employer costs include the annual solidarity-tax refund. Payroll NETO is before the personal annual income-tax settlement; royalty NETO deducts only 25% withholding. It includes taxable insurance excess, averaged over 12 months. It does not model sick leave, bonuses, other income or exact vacation dates.
 
 The royalty comparison uses the 25% withholding regime for eligible authors who have not registered economic activity. Employment and royalty contracts have different eligibility and social-protection rules. The app does not determine whether work qualifies for a royalty contract.
 
 Rates, formulas, dates and source links are included in the HR report. Calendar hours include weekday public holidays and shortened pre-holiday days. Optional transferred workdays are not modelled.
+
+The interface defaults to Latvian. Use **English** in the header to switch languages; the browser remembers the choice. The copied HR report follows the selected language. Existing named calculations are preserved.
+
+Health insurance starts at EUR 500/year as a planning estimate, not a measured market average. A [published 2026 employer policy](https://latvenergo.lv/storage/app/uploads/public/692/d76/9a5/692d769a5260a780872422.pdf) quotes up to EUR 499.08 per employee. Replace the estimate with the actual annual employer cost.

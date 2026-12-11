@@ -1,5 +1,10 @@
+import { translate } from "./i18n.js";
 import { RULES } from "./calc.js";
 export const sources = [
+  [
+    "VID: solidarity tax and employer refund",
+    "https://www.vid.gov.lv/lv/solidaritates-nodoklis",
+  ],
   [
     "VID: tax-free allowance",
     "https://www.vid.gov.lv/lv/neapliekamais-minimums",
@@ -33,12 +38,14 @@ export const sources = [
     "https://www.vsaa.gov.lv/en/article/changes-services-ssia-2025",
   ],
 ];
-export const money = (n) =>
-  new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" }).format(
-    n,
-  );
+export const money = (n, language = "en") =>
+  new Intl.NumberFormat(language === "lv" ? "lv-LV" : "en-IE", {
+    style: "currency",
+    currency: "EUR",
+  }).format(n);
 const n = (v) => v.toFixed(2);
-export function report(r) {
+export function report(r, language = "en") {
+  if (language === "lv") return latvianReport(r);
   return `SALARY / SHIFT | ${r.year} | EUR
 Same annual employer budget: employment vs autoratlidziba
 
@@ -60,7 +67,8 @@ EMPLOYER COST
 Employer social contributions: (${n(r.gross)} + ${n(r.taxableInsurance / 12)}) x 23.59% = ${n(r.employerSocial)}
 Employer risk duty: 0.36/month
 Insurance: ${n(r.insurance)} / 12 = ${n(r.insurance / 12)}/month
-Total/month: ${n(r.gross)} + ${n(r.employerSocial)} + 0.36 + ${n(r.insurance / 12)} = ${n(r.companyMonthly)}
+Annual employer solidarity-tax refund: ${n(r.solidarityRefund)} = max(0, annual taxable pay - 105300) x 9.09%
+Total/month: ${n(r.gross)} + ${n(r.employerSocial)} + 0.36 + ${n(r.insurance / 12)} - ${n(r.solidarityRefund / 12)} = ${n(r.companyMonthly)}
 Total/year: ${n(r.companyMonthly)} x 12 = ${n(r.companyAnnual)}
 
 WORKING TIME
@@ -88,8 +96,67 @@ Shortened workdays: ${r.calendar.shortened.join(", ")}
 ASSUMPTIONS
 Latvian non-pensioner employee; submitted tax book; no dependants or additional allowances; steady salary for 12 months; no bonuses, sick leave or other income. Vacation pay is approximated by the same monthly salary. Vacation dates and optional transferred workdays are not modelled. Vacation days are deducted at eight hours each.
 Insurance exemption is the smaller of EUR 750/year and 10% of annual gross salary, assuming a qualifying policy. Excess premiums are taxable benefits averaged over 12 months. Actual payroll timing and rounding can differ.
-The 25% royalty regime applies to eligible authors not registered for economic activity through 31 December 2027. The work must qualify for a royalty contract. This is a budget comparison, not a determination of contract eligibility. Annual employment pay above EUR 105,300 is outside this calculator.
+The 25% royalty regime applies to eligible authors not registered for economic activity through 31 December 2027. The work must qualify for a royalty contract. This is a budget comparison, not a determination of contract eligibility. Payroll NETO uses monthly 25.5% withholding, before personal annual tax settlement. Annual personal adjustments (33% above EUR 105,300 and an additional 3% above EUR 200,000, where applicable, plus solidarity-tax credits) are not included. Company costs include the annual employer solidarity-tax refund spread over 12 months. Royalty results deduct only the requested 25% withholding.
 
-SOURCES (checked 11 December 2026)
+SOURCES (checked 12 December 2026)
 ${sources.map(([label, url]) => `${label}: ${url}`).join("\n")}`;
+}
+
+function latvianReport(r) {
+  const n = (value) => value.toFixed(2).replace(".", ",");
+  return `SALARY / SHIFT | ${r.year} | EUR
+Darba alga un autoratlīdzība pie vienādām gada izmaksām uzņēmumam
+
+IEVADDATI
+Mēneša ${r.mode === "net" ? "NETO" : "BRUTO"}: ${n(r.salary)}
+Atvaļinājums: ${r.vacation} darba dienas gadā
+Darba devēja veselības polise: ${n(r.insurance)} gadā
+Darba laiks: 5 dienas nedēļā, 8 stundas dienā
+
+DARBINIEKA ALGA (vidēji mēnesī)
+BRUTO alga: ${n(r.gross)}
+Ar nodokli apliekamā polises daļa: ${n(r.taxableInsurance)} gadā / 12 = ${n(r.taxableInsurance / 12)}
+Darbinieka sociālās iemaksas: (${n(r.gross)} + ${n(r.taxableInsurance / 12)}) × 10,50% = ${n(r.employeeSocial)}
+Neapliekamais minimums: ${n(RULES[r.year].allowance)}
+IIN: max(0; ${n(r.gross)} + ${n(r.taxableInsurance / 12)} - ${n(r.employeeSocial)} - ${n(RULES[r.year].allowance)}) × 25,50% = ${n(r.incomeTax)}
+NETO alga: ${n(r.gross)} - ${n(r.employeeSocial)} - ${n(r.incomeTax)} = ${n(r.net)}
+
+DARBA DEVĒJA IZMAKSAS
+Darba devēja sociālās iemaksas: (${n(r.gross)} + ${n(r.taxableInsurance / 12)}) × 23,59% = ${n(r.employerSocial)}
+Uzņēmējdarbības riska nodeva: 0,36 mēnesī
+Polise: ${n(r.insurance)} / 12 = ${n(r.insurance / 12)} mēnesī
+Darba devējam atmaksājamais solidaritātes nodoklis gadā: max(0; gada apliekamā alga - 105300) × 9,09% = ${n(r.solidarityRefund)}
+Kopā mēnesī: ${n(r.gross)} + ${n(r.employerSocial)} + 0,36 + ${n(r.insurance / 12)} - ${n(r.solidarityRefund / 12)} = ${n(r.companyMonthly)}
+Kopā gadā: ${n(r.companyMonthly)} × 12 = ${n(r.companyAnnual)}
+
+DARBA LAIKS
+Darba dienas ${r.year}. gadā pirms svētku atskaitīšanas: ${r.calendar.weekdays}
+Svētki darba dienās: ${r.calendar.holidays.length} (vidēji ${n(r.calendar.holidays.length / 12)} dienas mēnesī)
+Pirmssvētku dienu saīsinājumi: ${r.calendar.shortened.length} stundas gadā
+Atvaļinājums: ${r.vacation} × 8 = ${r.vacation * 8} stundas gadā
+Stundas gadā: (${r.calendar.weekdays} - ${r.calendar.holidays.length} - ${r.vacation}) × 8 - ${r.calendar.shortened.length} = ${r.hours}
+Vidēji stundas mēnesī: ${r.hours} / 12 = ${n(r.averageHours)}
+Apmaksātais atvaļinājums un svētki jau ietilpst algā. Tie samazina darba stundas un netiek pieskaitīti izmaksām vēlreiz.
+
+AUTORATLĪDZĪBA PIE VIENĀDĀM UZŅĒMUMA IZMAKSĀM
+Pirms nodokļa mēnesī: ${n(r.companyMonthly)}
+Nodoklis mēnesī: ${n(r.companyMonthly)} × 25% = ${n(r.royaltyTax)}
+Pēc nodokļa mēnesī: ${n(r.companyMonthly)} - ${n(r.royaltyTax)} = ${n(r.royaltyNet)}
+Pirms nodokļa par darba stundu: ${n(r.companyAnnual)} / ${r.hours} = ${n(r.hourlyGross)}
+Pēc nodokļa par darba stundu: (${n(r.royaltyNet)} × 12) / ${r.hours} = ${n(r.hourlyNet)}
+Starpība uz rokas mēnesī: ${n(r.royaltyNet)} - ${n(r.net)} = ${n(r.difference)}
+Personīgi pirktas polises izmaksas netiek atskaitītas.
+
+IEKĻAUTĀS SVĒTKU DIENAS
+${r.calendar.holidays.map((h) => `${h.date}: ${translate(h.name)}`).join("\n")}
+Saīsinātās darba dienas: ${r.calendar.shortened.join(", ")}
+
+PIEŅĒMUMI
+Darbinieks Latvijā, nav pensionārs; iesniegta algas nodokļa grāmatiņa; nav apgādājamo vai papildu atvieglojumu. Nemainīga alga 12 mēnešus, bez prēmijām, slimības lapām un citiem ienākumiem. Atvaļinājuma samaksa tuvināta parastajai mēnešalgai. Konkrēti atvaļinājuma datumi un pārceltās darba dienas nav modelētas. Viena atvaļinājuma darba diena ir astoņas stundas.
+Polises neapliekamais limits ir mazākā no summām: 750 EUR gadā vai 10% no gada BRUTO algas, pieņemot, ka polise atbilst atbrīvojuma nosacījumiem. Pārsniegums aplikts ar nodokļiem un sadalīts uz 12 mēnešiem. Faktiskais algu aprēķina laiks un noapaļošana var atšķirties.
+Algas NETO aprēķināts ar mēneša IIN ieturējumu 25,5%, pirms personīgā gada nodokļa pārrēķina. Gada korekcijas (33% virs 105 300 EUR un papildu 3% virs 200 000 EUR, ja piemērojams, kā arī solidaritātes nodokļa ieskaits) nav iekļautas. Uzņēmuma izmaksās iekļauta darba devēja solidaritātes nodokļa atmaksa, sadalīta uz 12 mēnešiem. Autoratlīdzības rezultātā atskaitīts tikai prasītais 25% ieturējums.
+25% autoratlīdzības režīms līdz 2027. gada 31. decembrim piemērojams atbilstošiem autoriem, kuri nav reģistrējuši saimniecisko darbību. Darbam jāatbilst autoratlīdzības līgumam. Šis ir izmaksu salīdzinājums, nevis līguma piemērojamības vērtējums.
+
+AVOTI (pārbaudīti 2026. gada 12. decembrī)
+${sources.map(([label, url]) => `${translate(label)}: ${url}`).join("\n")}`;
 }

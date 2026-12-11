@@ -55,7 +55,7 @@ test("taxable insurance excess included in employer cost", () => {
   assert.equal(r.employerSocial, 474.16);
   assert.equal(r.net, 1475.57);
 });
-test("reject invalid inputs and unsupported payroll ranges", () => {
+test("reject invalid inputs and salaries below the full-time minimum", () => {
   for (const patch of [
     { salary: NaN },
     { salary: -1 },
@@ -64,13 +64,13 @@ test("reject invalid inputs and unsupported payroll ranges", () => {
     { insurance: -1 },
     { year: 2028 },
     { mode: "other" },
-    { salary: 9000 },
+
     { salary: 100 },
   ])
     assert.throws(() => calculate({ ...base, ...patch }));
 });
 
-test("NETO supports both full-time payroll boundaries", () => {
+test("NETO supports the minimum and the contribution threshold", () => {
   for (const year of [2026, 2027])
     for (const gross of [year === 2026 ? 780 : 820, 8775]) {
       const net = payroll(gross, year).net;
@@ -84,4 +84,62 @@ test("NETO supports both full-time payroll boundaries", () => {
       assert.equal(r.net, net);
       assert.ok(Math.abs(r.gross - gross) < 0.021);
     }
+});
+
+test("EUR 10,000 BRUTO is supported with annual employer refund", () => {
+  const r = calculate({
+    year: 2027,
+    mode: "gross",
+    salary: 10000,
+    vacation: 20,
+    insurance: 0,
+  });
+  assert.equal(r.net, 6813.1);
+  assert.equal(r.solidarityRefund, 1336.23);
+  assert.equal(r.companyMonthly, 12248.01);
+  assert.equal(r.royaltyNet, 9186.01);
+  const inverse = calculate({
+    year: 2027,
+    mode: "net",
+    salary: r.net,
+    vacation: 20,
+    insurance: 0,
+  });
+  assert.equal(inverse.net, r.net);
+  assert.ok(Math.abs(inverse.gross - r.gross) < 0.021);
+});
+test("NETO input above the former inversion ceiling is supported", () => {
+  const r = calculate({
+    year: 2027,
+    mode: "net",
+    salary: 20000,
+    vacation: 20,
+    insurance: 500,
+  });
+  assert.ok(Math.abs(r.net - 20000) < 0.011);
+});
+
+test("extreme numeric input cannot produce or save non-finite results", () => {
+  assert.throws(
+    () =>
+      calculate({
+        year: 2027,
+        mode: "gross",
+        salary: 1e307,
+        vacation: 20,
+        insurance: 500,
+      }),
+    /too large/,
+  );
+  assert.throws(
+    () =>
+      calculate({
+        year: 2027,
+        mode: "net",
+        salary: 1e307,
+        vacation: 20,
+        insurance: 500,
+      }),
+    /too large/,
+  );
 });

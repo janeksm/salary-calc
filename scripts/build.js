@@ -9,6 +9,8 @@ const files = [
   "icon-192.png",
   "icon-512.png",
   "src/app.js",
+  "src/i18n.js",
+  "src/translations.js",
   "src/calc.js",
   "src/report.js",
   "src/storage.js",

@@ -9,6 +9,7 @@ export const RATES = {
   royalty: 0.25,
   risk: 0.36,
   annualCap: 105300,
+  solidarity: 0.25,
 };
 export const round = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
 const date = (y, m, d) => new Date(Date.UTC(y, m - 1, d));
@@ -135,10 +136,14 @@ export function calculate(input) {
     throw Error(
       "Enter a positive salary, whole vacation workdays and a non-negative insurance cost.",
     );
+  // Keep annual arithmetic and NETO inversion safely within integer-cent precision.
+  const maxMonthlyInput = 1_000_000_000;
+  if (salary > maxMonthlyInput)
+    throw Error("Salary is too large to calculate safely.");
   let gross = round(salary);
   if (mode === "net") {
     let low = 0,
-      high = 20000;
+      high = Math.max(20000, salary * 3);
     for (let i = 0; i < 60; i++) {
       const mid = (low + high) / 2;
       if (payroll(mid, year, insurance).net < salary) low = mid;
@@ -147,12 +152,7 @@ export function calculate(input) {
     gross = round(high);
     const candidates = Array.from({ length: 11 }, (_, i) =>
       round(gross + (i - 5) / 100),
-    ).filter(
-      (candidate) =>
-        candidate >= RULES[year].minimum &&
-        candidate * 12 + payroll(candidate, year, insurance).taxableInsurance <=
-          RATES.annualCap,
-    );
+    ).filter((candidate) => candidate >= RULES[year].minimum);
     candidates.sort(
       (a, b) =>
         Math.abs(payroll(a, year, insurance).net - salary) -
@@ -166,16 +166,20 @@ export function calculate(input) {
     throw Error(
       `Full-time salary must be at least EUR ${RULES[year].minimum} BRUTO in ${year}.`,
     );
-  if (gross * 12 + p.taxableInsurance > RATES.annualCap)
-    throw Error(
-      "This calculator supports annual taxable employment pay up to EUR 105,300. Higher pay needs a separate solidarity/progressive-tax calculation.",
-    );
+  const solidarityRefund = round(
+    Math.max(0, gross * 12 + p.taxableInsurance - RATES.annualCap) *
+      (RATES.employee + RATES.employer - RATES.solidarity),
+  );
   const c = calendar(year),
     hours = c.hours - vacation * 8;
   if (hours <= 0)
     throw Error("Vacation must leave at least one working hour in the year.");
   const companyMonthly = round(
-    gross + p.employerSocial + RATES.risk + insurance / 12,
+    gross +
+      p.employerSocial +
+      RATES.risk +
+      insurance / 12 -
+      solidarityRefund / 12,
   );
   const companyAnnual = round(companyMonthly * 12),
     royaltyTax = round(companyMonthly * RATES.royalty),
@@ -186,6 +190,7 @@ export function calculate(input) {
     calendar: c,
     hours,
     averageHours: hours / 12,
+    solidarityRefund,
     companyMonthly,
     companyAnnual,
     royaltyTax,
