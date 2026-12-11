@@ -5,4 +5,6 @@ Approved scope: public GitHub Pages app, mobile layout and offline installation.
 - [x] Verify tax rules and write calculation tests.
 - [x] Build calculator, saved entries, HR report and offline app.
 - [x] Test calculation, mobile browser flows and offline reload.
-- [ ] Publish public repository and GitHub Pages; verify live URL.
+- [x] Publish public repository and GitHub Pages; verify live URL.
+
+Verified on 11 December 2026: 12 unit tests, JavaScript syntax checks, static build, and desktop/mobile Chromium browser flows against https://janeksm.github.io/salary-calc/. Browser checks cover save/load/delete, reload persistence, copy, invalid inputs, offline reload and corrupt-storage protection. Viewports: 320, 390, 768 and 1440 pixels. Native iPhone Safari was not tested.

@@ -2,7 +2,7 @@
 
 A mobile calculator for Latvian salary and royalty income at the same employer cost.
 
-Open the GitHub Pages site. Choose NETO or BRUTO and enter the monthly salary, vacation workdays and annual employer insurance cost. Expand **Show calculation** to copy the formulas and tax sources for HR.
+Open [Salary Shift](https://janeksm.github.io/salary-calc/). Choose NETO or BRUTO and enter the monthly salary, vacation workdays and annual employer insurance cost. Expand **Show calculation** to copy the formulas and tax sources for HR.
 
 Use a name and **Save** to keep a calculation in this browser. **Load** restores the inputs. **Delete** removes an entry after confirmation. The app does not upload salary data. Clearing browser data removes saved entries. Devices do not sync.
 
@@ -10,7 +10,7 @@ Add the site to your phone home screen. After the first complete online load, th
 
 ## Run locally
 
-Use Node.js 24 or newer. No runtime packages are required.
+Use Node.js 24 or newer. No runtime packages are required. Run `npm ci` to install browser-test and formatting tools when needed.
 
 ```sh
 npm test
