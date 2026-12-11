@@ -1,0 +1,20 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { calculate } from "../src/calc.js";
+import { report } from "../src/report.js";
+test("HR report includes budget, hours, both hourly rates and sources", () => {
+  const text = report(
+    calculate({
+      year: 2027,
+      mode: "gross",
+      salary: 2000,
+      vacation: 20,
+      insurance: 600,
+    }),
+  );
+  assert.match(text, /Total\/year: 2522.16 x 12 = 30265.92/);
+  assert.match(text, /Before tax\/working hour: 30265.92 \/ 1849 = 16.37/);
+  assert.match(text, /After tax\/working hour:/);
+  assert.match(text, /2027-01-01: New Year\n/);
+  assert.match(text, /https:\/\/www.vid.gov.lv/);
+});

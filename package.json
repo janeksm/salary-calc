@@ -1,0 +1,17 @@
+{
+  "name": "salary-calc",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "node scripts/serve.js",
+    "build": "node scripts/build.js",
+    "test:browser": "node test/browser.js",
+    "check": "node --check src/app.js && node --check src/calc.js && node --check src/report.js && node --check src/storage.js && node --check sw.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "prettier": "^3.10.2"
+  }
+}

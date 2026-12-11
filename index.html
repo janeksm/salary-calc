@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#173e37" />
+    <meta
+      name="description"
+      content="Compare Latvian salary and royalty income at the same employer cost. Private calculations, saved on your device."
+    />
+    <title>Salary / Shift</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Salary Shift home"
+        ><span class="brand-icon">S/</span> salary<span class="brand-slash"
+          >/</span
+        >shift</a
+      ><span class="country">Latvia · EUR</span>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">SAME COMPANY BUDGET. YOUR COMPARISON.</p>
+          <h1>Know what your<br />salary could become.</h1>
+          <p class="lede">
+            Compare employment with
+            <span lang="lv">autoratlīdzība</span>.<br />See the money, the
+            hours, and the calculation.
+          </p>
+        </div>
+        <div class="privacy">
+          <span class="privacy-symbol" aria-hidden="true">⌂</span>
+          <div>
+            Stays on your device<small>No accounts. No salary uploads.</small>
+          </div>
+        </div>
+      </section>
+      <div class="workspace">
+        <section class="panel inputs" aria-labelledby="input-title">
+          <div class="section-heading">
+            <h2 id="input-title">Your salary</h2>
+            <label class="year-label"
+              >Year<select id="year">
+                <option>2026</option>
+                <option selected>2027</option>
+              </select></label
+            >
+          </div>
+          <form id="calculator" novalidate>
+            <fieldset class="switch">
+              <legend class="sr-only">Monthly salary type</legend>
+              <label
+                ><input type="radio" name="mode" value="net" checked /><span
+                  >NETO <small>take-home</small></span
+                ></label
+              ><label
+                ><input type="radio" name="mode" value="gross" /><span
+                  >BRUTO <small>before tax</small></span
+                ></label
+              >
+            </fieldset>
+            <label class="field-label" for="salary">Monthly salary</label>
+            <div class="money-field">
+              <span aria-hidden="true">€</span
+              ><input
+                id="salary"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.01"
+                value="2000"
+                required
+                aria-describedby="salary-hint"
+              /><span>/ month</span>
+            </div>
+            <p class="hint" id="salary-hint">
+              The amount you receive after salary tax.
+            </p>
+            <div class="benefits">
+              <label for="vacation">Vacation <span>workdays / year</span></label
+              ><input
+                id="vacation"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                max="250"
+                step="1"
+                value="20"
+                required
+              /><label for="insurance"
+                >Health insurance <span>employer cost / year, €</span></label
+              ><input
+                id="insurance"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.01"
+                value="0"
+                required
+              />
+            </div>
+            <p class="hint calendar-hint">
+              5 days a week · 8 hours a day<br />Latvian public holidays
+              included automatically.
+            </p>
+            <div id="error" class="error" role="alert" hidden></div>
+          </form>
+          <details class="memory">
+            <summary class="section-heading">
+              <span>Saved calculations</span
+              ><span id="saved-count" class="count">0</span>
+            </summary>
+            <form id="save-form">
+              <label for="save-name" class="sr-only">Calculation name</label>
+              <div class="save-row">
+                <input
+                  id="save-name"
+                  placeholder="Name this calculation"
+                  maxlength="60"
+                  required
+                  autocomplete="off"
+                /><button id="save" type="submit" class="button secondary">
+                  Save
+                </button>
+              </div>
+            </form>
+            <ul id="saved-list"></ul>
+            <p class="hint" id="empty-memory">
+              Save a comparison to come back to it.
+            </p>
+            <p class="hint">
+              Stored in this browser only. Clearing site data removes saved
+              calculations.
+            </p>
+          </details>
+          <p id="status" role="status" class="status"></p>
+        </section>
+        <section class="results" aria-label="Salary comparison">
+          <div id="result-content">
+            <article class="result-hero">
+              <div class="hero-heading">
+                <p>With autoratlīdzība</p>
+                <span class="tag">25% tax</span>
+              </div>
+              <p class="hero-label">Your take-home / month</p>
+              <div class="hero-money" id="royalty-net">€0.00</div>
+              <p id="difference" class="difference"></p>
+              <div class="hero-divider"></div>
+              <div class="hero-bottom">
+                <div>
+                  <span>Before tax / month</span
+                  ><strong id="royalty-gross"></strong>
+                </div>
+                <div>
+                  <span>Take-home / working hour</span
+                  ><strong id="hourly-net"></strong
+                  ><span id="hourly-gross" class="gross-hour"></span>
+                </div>
+              </div>
+              <p class="hero-footnote">
+                Monthly figures are annual averages. Hourly rates cover time
+                actually worked.
+              </p>
+            </article>
+            <div class="comparison-grid">
+              <article class="panel metric">
+                <p>Company budget / month</p>
+                <strong id="company-monthly"></strong
+                ><span>Salary + employer taxes + insurance</span>
+              </article>
+              <article class="panel metric">
+                <p>Employee take-home / month</p>
+                <strong id="employee-net"></strong
+                ><span id="employee-gross"></span>
+              </article>
+            </div>
+            <article class="panel time-panel">
+              <div class="section-heading">
+                <h3>Your working year</h3>
+                <span id="working-hours" class="hours-total"></span>
+              </div>
+              <div class="time-grid">
+                <div>
+                  <strong id="holiday-days"></strong
+                  ><span>paid public holidays</span>
+                </div>
+                <div>
+                  <strong id="vacation-days"></strong
+                  ><span>vacation workdays</span>
+                </div>
+                <div>
+                  <strong id="average-hours"></strong
+                  ><span>working hours / month</span>
+                </div>
+              </div>
+              <p class="hint" id="shortened-note"></p>
+            </article>
+            <details class="panel breakdown" id="breakdown">
+              <summary>
+                <span
+                  >Show calculation
+                  <small>Formulas and a copy for HR</small></span
+                ><span class="plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="detail-body">
+                <button class="button" id="copy" type="button">
+                  Copy calculation for HR</button
+                ><label class="sr-only" for="report">Calculation for HR</label
+                ><textarea id="report" readonly spellcheck="false"></textarea>
+                <p class="hint" id="copy-status" role="status"></p>
+              </div>
+            </details>
+          </div>
+          <p id="invalid-result" class="panel" hidden>
+            Update the highlighted inputs to see your comparison.
+          </p>
+          <details class="assumptions">
+            <summary>Assumptions &amp; tax sources</summary>
+            <div>
+              <p>
+                This is an annual planning estimate for a non-pensioner Latvian
+                employee with a submitted tax book, no dependants or additional
+                allowances, and a steady salary for 12 months. Vacation pay is
+                approximated by the same monthly salary.
+              </p>
+              <p>
+                Insurance is added to the employer budget. Any premium above the
+                tax-free limit is included as a taxable benefit, averaged over
+                12 months. No personal insurance purchase is deducted from the
+                royalty result.
+              </p>
+              <p>
+                The 25% royalty regime applies to eligible authors who have not
+                registered economic activity, through 31 December 2027. A
+                royalty contract must cover qualifying work; this comparison
+                does not establish eligibility.
+              </p>
+              <p>
+                Working hours exclude weekday public holidays, one-hour
+                reductions immediately before holidays, and vacation at eight
+                hours per day. Vacation dates and optional transferred workdays
+                are not modelled. No sick leave, bonuses or other income are
+                included. Figures above the annual employment contribution
+                ceiling are not supported.
+              </p>
+              <p>
+                Rules checked 11 December 2026. Amounts rounded to cents;
+                payroll timing can cause small differences.
+              </p>
+              <ul id="sources"></ul>
+            </div>
+          </details>
+        </section>
+      </div>
+      <footer>
+        <span>Salary / Shift</span
+        ><span id="offline-status">Ready when you are.</span
+        ><button type="button" id="install" hidden>Add to home screen</button>
+      </footer>
+      <details class="install-help">
+        <summary>Use it like an app</summary>
+        <p>
+          iPhone: open in Safari, tap Share, then Add to Home Screen. Android:
+          open the browser menu, then Install app or Add to Home screen. After
+          the first complete online visit, the calculator works offline. Saved
+          entries belong to this browser or installed app and do not sync.
+        </p>
+      </details>
+    </main>
+    <noscript
+      >This calculator needs JavaScript enabled. Your calculations run on your
+      device.</noscript
+    >
+  </body>
+</html>
