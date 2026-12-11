@@ -13,9 +13,11 @@ Verified on 11 December 2026: 12 unit tests, JavaScript syntax checks, static bu
 
 - [x] Make Latvian the default; add a persistent English switch.
 - [x] Translate UI, errors, saved-entry controls and HR report; preserve saved calculations.
-- [ ] Verify both languages, mobile layout and offline operation; publish the update.
+- [x] Verify both languages, mobile layout and offline operation; publish the update.
 
 - [x] Set annual employer insurance to EUR 500 as a labelled planning estimate, with a source in README.
 - [x] Support EUR 10,000 BRUTO and higher NETO inputs; include the annual employer solidarity-tax refund. Personal annual tax settlement remains outside the monthly take-home estimate and is stated in both languages.
 
 Local verification: 18 unit tests and headless Chrome tests passed, including live input changes at EUR 10,000 BRUTO, both languages, saved values, copied reports, offline reload and 320/390/768/1440-pixel layouts.
+
+Published and verified on 12 December 2026: both headless Chrome suites passed against the live GitHub Pages URL, including EUR 10,000 BRUTO edits, language persistence, saved calculations and offline language switching.
