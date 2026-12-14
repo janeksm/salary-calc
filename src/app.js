@@ -48,7 +48,6 @@ function render() {
       r.solidarityRefund === 0 && r.companyAnnual <= 200000;
     for (const [id, value] of Object.entries({
       "royalty-net": m(r.royaltyNet),
-      "royalty-gross": m(r.companyMonthly),
       "hourly-net": m(r.hourlyNet),
       "hourly-gross": t("{amount} before tax / hour", {
         amount: m(r.hourlyGross),
