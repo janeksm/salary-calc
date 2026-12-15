@@ -47,8 +47,19 @@ try {
   );
 
   await page.locator(".memory summary").click();
+  assert.equal(await page.locator("#save-name").getAttribute("placeholder"), "2000 GROSS");
+  await page.locator("#save").click();
+  assert.equal(await page.locator("#save-name").inputValue(), "");
+  assert.equal(await page.getByRole("button", { name: "Load 2000 GROSS", exact: true }).count(), 1);
+  page.once("dialog", (d) => d.accept());
+  await page.getByRole("button", { name: "Delete 2000 GROSS", exact: true }).click();
+  await page.locator("[name=mode][value=net]").check();
+  assert.equal(await page.locator("#save-name").getAttribute("placeholder"), "2000 NET");
+  await page.locator("[name=mode][value=gross]").check();
   await page.locator("#save-name").fill("Offer A");
   await page.locator("#save").click();
+  assert.equal(await page.locator("#save-name").inputValue(), "");
+  assert.equal(await page.locator("#save-name").inputValue(), "");
 
   await page.locator("#salary").fill("3000");
   await page.getByRole("button", { name: "Load Offer A", exact: true }).click();

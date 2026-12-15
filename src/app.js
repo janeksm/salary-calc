@@ -31,7 +31,14 @@ function input() {
     insurance: $("insurance").valueAsNumber,
   };
 }
+function defaultName() {
+  const { salary, mode } = input();
+  return Number.isFinite(salary) && salary > 0
+    ? `${salary} ${t(mode === "net" ? "NET" : "GROSS")}`
+    : "";
+}
 function render() {
+  $("save-name").placeholder = defaultName() || t("Name this calculation");
   $("salary-hint").textContent = t(
     input().mode === "net"
       ? "The amount you receive after salary tax."
@@ -142,7 +149,7 @@ $("year").addEventListener("change", render);
 $("save-form").addEventListener("submit", (event) => {
   event.preventDefault();
   if (!result || !storageReady) return;
-  const name = $("save-name").value.trim();
+  const name = $("save-name").value.trim() || defaultName();
   if (!name) {
     status("Enter a name for this calculation.");
     $("save-name").focus();
@@ -163,8 +170,10 @@ $("save-form").addEventListener("submit", (event) => {
     name,
     input: input(),
   };
-  if (persist([...entries.filter((e) => e.id !== entry.id), entry]))
+  if (persist([...entries.filter((e) => e.id !== entry.id), entry])) {
+    $("save-name").value = "";
     status(t("Saved “{name}” on this device.", { name }));
+  }
 });
 $("copy").addEventListener("click", async () => {
   try {
