@@ -41,11 +41,11 @@ export const latvian = {
     "Saglabāts tikai šajā pārlūkā. Dzēšot vietnes datus, tiks dzēsti arī aprēķini.",
   "With autoratlīdzība": "Ar autoratlīdzības līgumu",
   "25% tax": "25% nodoklis",
-  "Your take-home / month": "Uz rokas mēnesī",
+  "Average take-home / month": "Vidēji uz rokas mēnesī",
   "Before tax / month": "Pirms nodokļa mēnesī",
   "Take-home / working hour": "Uz rokas par darba stundu",
-  "Monthly figures are annual averages. Hourly rates cover time actually worked.":
-    "Mēneša summas ir gada vidējās vērtības. Stundas likmes attiecas uz faktiski nostrādāto laiku.",
+  "Average monthly income = hourly rate after tax × annual working hours ÷ 12. Actual monthly payments depend on hours worked.":
+    "Vidējais mēneša ienākums = stundas likme pēc nodokļa × gada darba stundas ÷ 12. Faktiskā mēneša samaksa atkarīga no nostrādātajām stundām.",
   "Company budget / month": "Uzņēmuma izmaksas mēnesī",
   "Salary + employer taxes + insurance": "Alga + darba devēja nodokļi + polise",
   "Employee take-home / month": "Darbiniekam uz rokas mēnesī",
