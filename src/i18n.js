@@ -14,7 +14,7 @@ export function translate(key, values = {}, language = "lv") {
   );
 }
 export function translateMessage(message, language) {
-  if (language === "en") return message;
+  if (language === "en") return message.replace(/\bBRUTO\b/g, "gross");
   if (latvian[message]) return latvian[message];
   const minimum = message.match(
     /^Full-time salary must be at least EUR (\d+) BRUTO in (\d+)\.$/,
@@ -33,13 +33,14 @@ export function captureStaticTranslations(document) {
   const walker = document.createTreeWalker(document.body, 4);
   while (walker.nextNode()) {
     const node = walker.currentNode,
-      text = node.textContent.replace(/\s+/g, " ").trim();
+      originalText = node.textContent,
+      text = originalText.replace(/\s+/g, " ").trim();
     const key = reverse.get(text) ?? (latvian[text] ? text : null);
     if (key)
       bindings.push((language) => {
         node.textContent =
           translate(key, {}, language) +
-          (key === "Compare employment with" ? " " : "");
+          (["Compare employment with", "NET", "GROSS"].includes(key) ? " " : "");
       });
   }
   for (const element of document.querySelectorAll(

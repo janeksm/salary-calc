@@ -48,6 +48,8 @@ try {
   await page.locator("#save").click();
   await page.locator("#lang-en").click();
   assert.equal(await page.locator("#input-title").textContent(), "Your salary");
+  assert.doesNotMatch(await page.locator("body").textContent(), /autoratlīdz|\bNETO\b|\bBRUTO\b/);
+  assert.doesNotMatch(await page.locator("#report").inputValue(), /AUTORATLIDZIBA|\bNETO\b|\bBRUTO\b/);
   assert.equal(await page.locator("html").getAttribute("lang"), "en");
   assert.equal(await page.locator("#salary").inputValue(), "10000");
   assert.equal(await page.locator("#insurance").inputValue(), "500");

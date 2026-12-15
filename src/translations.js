@@ -7,7 +7,9 @@ export const latvian = {
   "Know what your": "Uzzini, cik vari",
   "salary could become.": "saņemt autoratlīdzībā.",
   "Compare employment with": "Salīdzini darba algu un",
-  autoratlīdzība: "autoratlīdzību",
+  "a royalty agreement": "autoratlīdzību",
+  NET: "NETO",
+  GROSS: "BRUTO",
   ".": ".",
   "See the money, the hours, and the calculation.":
     "Apskati summas, stundas un aprēķinu.",
@@ -39,7 +41,7 @@ export const latvian = {
     "Saglabā salīdzinājumu, lai to atvērtu vēlāk.",
   "Stored in this browser only. Clearing site data removes saved calculations.":
     "Saglabāts tikai šajā pārlūkā. Dzēšot vietnes datus, tiks dzēsti arī aprēķini.",
-  "With autoratlīdzība": "Ar autoratlīdzības līgumu",
+  "With a royalty agreement": "Ar autoratlīdzības līgumu",
   "25% tax": "25% nodoklis",
   "Average take-home / month": "Vidēji uz rokas mēnesī",
   "Before tax / month": "Pirms nodokļa mēnesī",
@@ -84,10 +86,10 @@ export const latvian = {
     "Salīdzini darba algu un autoratlīdzību pie vienādām darba devēja izmaksām. Aprēķini paliek tavā ierīcē.",
   "Initial estimate: €500/year. Replace with your employer’s actual policy cost.":
     "Sākotnējais pieņēmums: 500 €/gadā. Aizstāj ar darba devēja faktiskajām polises izmaksām.",
-  "Payroll NETO is before the personal annual tax settlement. Above €105,300/year, company costs include the employer’s 9.09% solidarity-tax refund on the excess. Personal annual tax adjustments (33% above the threshold and an additional 3% above €200,000, where applicable) are not deducted here.":
+  "Payroll net pay is before the personal annual tax settlement. Above €105,300/year, company costs include the employer’s 9.09% solidarity-tax refund on the excess. Personal annual tax adjustments (33% above the threshold and an additional 3% above €200,000, where applicable) are not deducted here.":
     "Algas NETO ir pirms personīgā gada nodokļa pārrēķina. Virs 105 300 €/gadā uzņēmuma izmaksās ņemta vērā darba devējam atmaksājamā solidaritātes nodokļa daļa: 9,09% no pārsnieguma. Personīgais gada IIN pārrēķins (33% virs sliekšņa un papildu 3% virs 200 000 €, ja piemērojams) šeit nav atskaitīts.",
   "{amount} before tax / hour": "{amount} pirms nodokļa stundā",
-  "{amount} BRUTO per month": "{amount} BRUTO mēnesī",
+  "{amount} gross per month": "{amount} BRUTO mēnesī",
   "{amount} / month compared with employment":
     "{amount} mēnesī, salīdzinot ar darba algu",
   "{hours} hours / year": "{hours} stundas gadā",

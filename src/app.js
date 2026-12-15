@@ -54,7 +54,7 @@ function render() {
       }),
       "company-monthly": m(r.companyMonthly),
       "employee-net": m(r.net),
-      "employee-gross": t("{amount} BRUTO per month", { amount: m(r.gross) }),
+      "employee-gross": t("{amount} gross per month", { amount: m(r.gross) }),
       difference: t("{amount} / month compared with employment", {
         amount: `${r.difference >= 0 ? "+" : ""}${m(r.difference)}`,
       }),

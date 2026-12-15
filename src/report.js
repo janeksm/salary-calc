@@ -47,21 +47,21 @@ const n = (v) => v.toFixed(2);
 export function report(r, language = "en") {
   if (language === "lv") return latvianReport(r);
   return `SALARY / SHIFT | ${r.year} | EUR
-Same annual employer budget: employment vs autoratlidziba
+Same annual employer budget: employment vs royalty agreement
 
 INPUTS
-Monthly ${r.mode === "net" ? "NETO" : "BRUTO"}: ${n(r.salary)}
+Monthly ${r.mode === "net" ? "NET" : "GROSS"}: ${n(r.salary)}
 Vacation: ${r.vacation} workdays/year
 Employer health insurance: ${n(r.insurance)}/year
 Schedule: 5 days/week, 8 hours/day
 
 EMPLOYEE PAY (monthly average)
-BRUTO salary: ${n(r.gross)}
+GROSS salary: ${n(r.gross)}
 Taxable insurance benefit: ${n(r.taxableInsurance)} per year / 12 = ${n(r.taxableInsurance / 12)}
 Employee social contributions: (${n(r.gross)} + ${n(r.taxableInsurance / 12)}) x 10.50% = ${n(r.employeeSocial)}
 Tax-free allowance: ${n(RULES[r.year].allowance)}
 Income tax: max(0, ${n(r.gross)} + ${n(r.taxableInsurance / 12)} - ${n(r.employeeSocial)} - ${n(RULES[r.year].allowance)}) x 25.50% = ${n(r.incomeTax)}
-NETO cash salary: ${n(r.gross)} - ${n(r.employeeSocial)} - ${n(r.incomeTax)} = ${n(r.net)}
+NET cash salary: ${n(r.gross)} - ${n(r.employeeSocial)} - ${n(r.incomeTax)} = ${n(r.net)}
 
 EMPLOYER COST
 Employer social contributions: (${n(r.gross)} + ${n(r.taxableInsurance / 12)}) x 23.59% = ${n(r.employerSocial)}
@@ -80,7 +80,7 @@ Hours/year: (${r.calendar.weekdays} - ${r.calendar.holidays.length} - ${r.vacati
 Hours/month on average: ${r.hours} / 12 = ${n(r.averageHours)}
 Paid leave is already covered by salary. It reduces working hours, without adding a second leave cost.
 
-AUTORATLIDZIBA AT THE SAME EMPLOYER COST
+ROYALTY AGREEMENT AT THE SAME EMPLOYER COST
 Before tax/month: ${n(r.companyMonthly)}
 Tax/month: ${n(r.companyMonthly)} x 25% = ${n(r.royaltyTax)}
 After tax/month: ${n(r.companyMonthly)} - ${n(r.royaltyTax)} = ${n(r.royaltyNet)}
@@ -96,7 +96,7 @@ Shortened workdays: ${r.calendar.shortened.join(", ")}
 ASSUMPTIONS
 Latvian non-pensioner employee; submitted tax book; no dependants or additional allowances; steady salary for 12 months; no bonuses, sick leave or other income. Vacation pay is approximated by the same monthly salary. Vacation dates and optional transferred workdays are not modelled. Vacation days are deducted at eight hours each.
 Insurance exemption is the smaller of EUR 750/year and 10% of annual gross salary, assuming a qualifying policy. Excess premiums are taxable benefits averaged over 12 months. Actual payroll timing and rounding can differ.
-The 25% royalty regime applies to eligible authors not registered for economic activity through 31 December 2027. The work must qualify for a royalty contract. This is a budget comparison, not a determination of contract eligibility. Payroll NETO uses monthly 25.5% withholding, before personal annual tax settlement. Annual personal adjustments (33% above EUR 105,300 and an additional 3% above EUR 200,000, where applicable, plus solidarity-tax credits) are not included. Company costs include the annual employer solidarity-tax refund spread over 12 months. Royalty results deduct only the requested 25% withholding.
+The 25% royalty regime applies to eligible authors not registered for economic activity through 31 December 2027. The work must qualify for a royalty contract. This is a budget comparison, not a determination of contract eligibility. Payroll NET uses monthly 25.5% withholding, before personal annual tax settlement. Annual personal adjustments (33% above EUR 105,300 and an additional 3% above EUR 200,000, where applicable, plus solidarity-tax credits) are not included. Company costs include the annual employer solidarity-tax refund spread over 12 months. Royalty results deduct only the requested 25% withholding.
 
 SOURCES (checked 12 December 2026)
 ${sources.map(([label, url]) => `${label}: ${url}`).join("\n")}`;
