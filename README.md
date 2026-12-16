@@ -1,6 +1,6 @@
 # Salary Shift
 
-A mobile calculator for Latvian salary and royalty income based on the employer’s cost per scheduled hour.
+Convert a Latvian employee’s total company cost into royalty income.
 
 Open [Salary Shift](https://janeksm.github.io/salary-calc/). Choose NETO or BRUTO and enter the monthly salary, vacation workdays and annual employer insurance cost. Expand **Show calculation** to copy the formulas and tax sources for HR.
 
@@ -27,7 +27,7 @@ Enable GitHub Pages with GitHub Actions as its source. Push to `main`. The workf
 
 The app assumes a Latvian non-pensioner employee with a submitted tax book, no dependants, and a steady salary for all 12 months. It supports 2026 and 2027, from the full-time minimum salary, including salaries above EUR 105,300 per year. Employer costs include the annual solidarity-tax refund. Payroll NETO is before the personal annual income-tax settlement; royalty NETO deducts only 25% withholding. It includes taxable insurance excess, averaged over 12 months. It does not model sick leave, bonuses, other income or exact vacation dates.
 
-The royalty hourly rate is annual company cost divided by all scheduled weekday hours (weekdays × 8), before subtracting time off. Only expected worked hours are invoiced. Public holidays, shortened hours and vacation are unpaid and reduce average monthly royalty income. The hourly rate is not increased to recover unpaid time off. Average invoice = hourly rate × expected annual worked hours ÷ 12; take-home deducts 25% tax.
+The input is a normal contractual monthly salary. Full annual employer cost includes the 12 salary payments, employer taxes and insurance; paid vacation, weekday holidays and shortened hours are included once in those salary payments. The royalty hourly rate is this full annual cost divided by expected worked hours after time off. Invoices are paid only for worked hours. The rate therefore funds the equivalent total employment cost, including paid leave. Monthly figures average the annual invoices over 12 months and deduct 25% tax. With identical company costs, fewer worked hours increase the required hourly rate while the annual and monthly-average budget stay the same.
 
 The royalty comparison uses the 25% withholding regime for eligible authors who have not registered economic activity. Employment and royalty contracts have different eligibility and social-protection rules. The app does not determine whether work qualifies for a royalty contract.
 

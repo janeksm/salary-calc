@@ -183,8 +183,8 @@ export function calculate(input) {
   );
   const companyAnnual = round(companyMonthly * 12),
     scheduledHours = c.weekdays * 8,
-    hourlyGross = companyAnnual / scheduledHours,
-    royaltyGross = round((hourlyGross * hours) / 12),
+    hourlyGross = companyAnnual / hours,
+    royaltyGross = companyMonthly,
     royaltyTax = round(royaltyGross * RATES.royalty),
     royaltyNet = round(royaltyGross - royaltyTax);
   return {

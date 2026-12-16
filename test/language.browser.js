@@ -37,12 +37,15 @@ try {
     await page.locator("#year").selectOption("2026");
     const previous = await page.locator("#royalty-net").textContent();
     await page.locator("#year").selectOption("2027");
-    assert.notEqual(await page.locator("#royalty-net").textContent(), previous);
+    assert.equal(
+      (await page.locator("#royalty-net").textContent()) === previous,
+      mode === "gross",
+    );
     const income = await page.locator("#royalty-net").textContent();
     const rate = await page.locator("#hourly-gross").textContent();
     await page.locator("#vacation").fill("30");
-    assert.notEqual(await page.locator("#royalty-net").textContent(), income);
-    assert.equal(await page.locator("#hourly-gross").textContent(), rate);
+    assert.equal(await page.locator("#royalty-net").textContent(), income);
+    assert.notEqual(await page.locator("#hourly-gross").textContent(), rate);
     await page.locator("#vacation").fill("20");
   }
   await page.locator("[name=mode][value=gross]").check();

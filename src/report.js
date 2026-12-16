@@ -47,7 +47,7 @@ const n = (v) => v.toFixed(2);
 export function report(r, language = "en") {
   if (language === "lv") return latvianReport(r);
   return `SALARY / SHIFT | ${r.year} | EUR
-Employment vs royalty agreement at the same scheduled hourly company cost
+Convert total employment cost into royalty payments
 
 INPUTS
 Monthly ${r.mode === "net" ? "NET" : "GROSS"}: ${n(r.salary)}
@@ -79,12 +79,12 @@ Vacation: ${r.vacation} x 8 = ${r.vacation * 8} hours/year
 Hours/year: (${r.calendar.weekdays} - ${r.calendar.holidays.length} - ${r.vacation}) x 8 - ${r.calendar.shortened.length} = ${r.hours}
 Hours/month on average: ${r.hours} / 12 = ${n(r.averageHours)}
 Scheduled hours before time off: ${r.calendar.weekdays} x 8 = ${r.scheduledHours}
-Employee salary covers paid leave. Under the royalty agreement, holidays, shortened hours and vacation are not invoiced.
+Normal monthly salary includes paid vacation, weekday public holidays and shortened hours. These costs are included once in the 12 monthly salary payments. Royalty invoices cover worked hours only; the hourly rate recovers the full annual company cost.
 
-ROYALTY AGREEMENT WITH UNPAID TIME OFF
-Before tax/working hour: ${n(r.companyAnnual)} / ${r.scheduledHours} = ${n(r.hourlyGross)}
+ROYALTY CONVERSION OF TOTAL EMPLOYMENT COST
+Before tax/working hour: ${n(r.companyAnnual)} / ${r.hours} = ${n(r.hourlyGross)}
 After tax/working hour: ${n(r.hourlyGross)} x 75% = ${n(r.hourlyNet)}
-Average invoice before tax/month: (${n(r.companyAnnual)} / ${r.scheduledHours}) x ${r.hours} / 12 = ${n(r.royaltyGross)}
+Average invoice before tax/month: (${n(r.companyAnnual)} / ${r.hours}) x ${r.hours} / 12 = ${n(r.royaltyGross)}
 Tax/month: ${n(r.royaltyGross)} x 25% = ${n(r.royaltyTax)}
 After tax/month: ${n(r.royaltyGross)} - ${n(r.royaltyTax)} = ${n(r.royaltyNet)}
 Calculations use the unrounded hourly rate; displayed amounts are rounded to cents.
@@ -107,7 +107,7 @@ ${sources.map(([label, url]) => `${label}: ${url}`).join("\n")}`;
 function latvianReport(r) {
   const n = (value) => value.toFixed(2).replace(".", ",");
   return `SALARY / SHIFT | ${r.year} | EUR
-Darba alga un autoratlīdzība pie vienādām plānotās stundas izmaksām uzņēmumam
+Visu darba devēja izmaksu pārvēršana autoratlīdzības maksājumos
 
 IEVADDATI
 Mēneša ${r.mode === "net" ? "NETO" : "BRUTO"}: ${n(r.salary)}
@@ -139,12 +139,12 @@ Atvaļinājums: ${r.vacation} × 8 = ${r.vacation * 8} stundas gadā
 Stundas gadā: (${r.calendar.weekdays} - ${r.calendar.holidays.length} - ${r.vacation}) × 8 - ${r.calendar.shortened.length} = ${r.hours}
 Vidēji stundas mēnesī: ${r.hours} / 12 = ${n(r.averageHours)}
 Plānotās stundas pirms brīvā laika atskaitīšanas: ${r.calendar.weekdays} × 8 = ${r.scheduledHours}
-Darba alga ietver apmaksāto atvaļinājumu un svētkus. Autoratlīdzības rēķinā svētki, saīsinātās stundas un atvaļinājums netiek iekļauti.
+Parastā mēnešalga ietver apmaksātu atvaļinājumu, svētkus darba dienās un saīsinātās stundas. Šīs izmaksas vienreiz iekļautas 12 mēnešalgu maksājumos. Autoratlīdzības rēķini ir tikai par nostrādātajām stundām; stundas likme sedz visas gada uzņēmuma izmaksas.
 
-AUTORATLĪDZĪBA AR NEAPMAKSĀTU BRĪVO LAIKU
-Pirms nodokļa par darba stundu: ${n(r.companyAnnual)} / ${r.scheduledHours} = ${n(r.hourlyGross)}
+VISU DARBA DEVĒJA IZMAKSU PĀRVĒRŠANA AUTORATLĪDZĪBĀ
+Pirms nodokļa par darba stundu: ${n(r.companyAnnual)} / ${r.hours} = ${n(r.hourlyGross)}
 Pēc nodokļa par darba stundu: ${n(r.hourlyGross)} × 75% = ${n(r.hourlyNet)}
-Vidējais rēķins mēnesī pirms nodokļa: (${n(r.companyAnnual)} / ${r.scheduledHours}) × ${r.hours} / 12 = ${n(r.royaltyGross)}
+Vidējais rēķins mēnesī pirms nodokļa: (${n(r.companyAnnual)} / ${r.hours}) × ${r.hours} / 12 = ${n(r.royaltyGross)}
 Nodoklis mēnesī: ${n(r.royaltyGross)} × 25% = ${n(r.royaltyTax)}
 Pēc nodokļa mēnesī: ${n(r.royaltyGross)} - ${n(r.royaltyTax)} = ${n(r.royaltyNet)}
 Aprēķinā izmanto nenoapaļotu stundas likmi; parādītās summas noapaļo līdz centiem.

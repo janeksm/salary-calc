@@ -47,8 +47,8 @@ export const latvian = {
   "Average take-home / month": "Vidēji uz rokas mēnesī",
   "Before tax / month": "Pirms nodokļa mēnesī",
   "Take-home / working hour": "Uz rokas par darba stundu",
-  "Time off is unpaid. Hourly rate = annual company cost ÷ scheduled hours before time off. The monthly average uses expected worked hours.":
-    "Brīvais laiks netiek apmaksāts. Stundas likme = gada uzņēmuma izmaksas ÷ plānotās stundas pirms brīvā laika atskaitīšanas. Mēneša vidējo aprēķina no paredzamajām nostrādātajām stundām.",
+  "The hourly rate converts full employment cost, including paid vacation and holidays, into invoices for worked hours only. Monthly amounts are annual averages.":
+    "Stundas likme pārvērš visas darba devēja izmaksas, ieskaitot apmaksāto atvaļinājumu un svētkus, rēķinos tikai par nostrādātajām stundām. Mēneša summas ir gada vidējās vērtības.",
   "Company budget / month": "Uzņēmuma izmaksas mēnesī",
   "Salary + employer taxes + insurance": "Alga + darba devēja nodokļi + polise",
   "Employee take-home / month": "Darbiniekam uz rokas mēnesī",
@@ -83,8 +83,8 @@ export const latvian = {
   "Salary Shift home": "Salary Shift sākumlapa",
   "Salary comparison": "Algas salīdzinājums",
   Language: "Valoda",
-  "Compare employment and royalty income using company costs and unpaid time off. Calculations stay on your device.":
-    "Salīdzini darba algu un autoratlīdzību, ņemot vērā uzņēmuma izmaksas un neapmaksātu brīvo laiku. Aprēķini paliek tavā ierīcē.",
+  "Convert total company salary expenses into royalty payments. Calculations stay on your device.":
+    "Pārvērt visas uzņēmuma izmaksas par darba algu autoratlīdzības maksājumos. Aprēķini paliek tavā ierīcē.",
   "Initial estimate: €500/year. Replace with your employer’s actual policy cost.":
     "Sākotnējais pieņēmums: 500 €/gadā. Aizstāj ar darba devēja faktiskajām polises izmaksām.",
   "Payroll net pay is before the personal annual tax settlement. Above €105,300/year, company costs include the employer’s 9.09% solidarity-tax refund on the excess. Personal annual tax adjustments (33% above the threshold and an additional 3% above €200,000, where applicable) are not deducted here.":

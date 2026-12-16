@@ -13,10 +13,10 @@ test("HR report includes budget, hours, both hourly rates and sources", () => {
     }),
   );
   assert.match(text, /Total\/year: 2522.16 x 12 = 30265.92/);
-  assert.match(text, /Before tax\/working hour: 30265.92 \/ 2088 = 14.50/);
+  assert.match(text, /Before tax\/working hour: 30265.92 \/ 1849 = 16.37/);
   assert.match(text, /After tax\/working hour:/);
-  assert.match(text, /Average invoice before tax\/month:.*2233.46/);
-  assert.match(text, /After tax\/month: 2233.46 - 558.37 = 1675.09/);
+  assert.match(text, /Average invoice before tax\/month:.*2522.16/);
+  assert.match(text, /After tax\/month: 2522.16 - 630.54 = 1891.62/);
   assert.match(text, /2027-01-01: New Year\n/);
   assert.match(text, /https:\/\/www.vid.gov.lv/);
 });
