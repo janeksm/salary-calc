@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#173e37" />
     <meta
       name="description"
-      content="Salīdzini darba algu un autoratlīdzību pie vienādām darba devēja izmaksām. Aprēķini paliek tavā ierīcē."
+      content="Salīdzini darba algu un autoratlīdzību, ņemot vērā uzņēmuma izmaksas un neapmaksātu brīvo laiku. Aprēķini paliek tavā ierīcē."
     />
     <title>Salary / Shift</title>
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
@@ -36,14 +36,12 @@
     <main>
       <section class="intro">
         <div>
-          <p class="eyebrow">
-            TĀS PAŠAS UZŅĒMUMA IZMAKSAS. TAVS SALĪDZINĀJUMS.
-          </p>
+          <p class="eyebrow">NO UZŅĒMUMA IZMAKSĀM LĪDZ STUNDAS LIKMEI.</p>
           <h1>Uzzini, cik vari<br />saņemt autoratlīdzībā.</h1>
           <p class="lede">
             Salīdzini darba algu un
-            <span>autoratlīdzību</span>.<br />Apskati summas, stundas
-            un aprēķinu.
+            <span>autoratlīdzību</span>.<br />Apskati summas, stundas un
+            aprēķinu.
           </p>
         </div>
         <div class="privacy">
@@ -181,13 +179,19 @@
               <div class="hero-divider"></div>
               <div class="hero-bottom">
                 <div>
+                  <span>Vidējais rēķins mēnesī pirms nodokļa</span
+                  ><strong id="royalty-invoice"></strong>
+                </div>
+                <div>
                   <span>Uz rokas par darba stundu</span
                   ><strong id="hourly-net"></strong
                   ><span id="hourly-gross" class="gross-hour"></span>
                 </div>
               </div>
               <p class="hero-footnote">
-                Vidējais mēneša ienākums = stundas likme pēc nodokļa × gada darba stundas ÷ 12. Faktiskā mēneša samaksa atkarīga no nostrādātajām stundām.
+                Brīvais laiks netiek apmaksāts. Stundas likme = gada uzņēmuma
+                izmaksas ÷ plānotās stundas pirms brīvā laika atskaitīšanas.
+                Mēneša vidējo aprēķina no paredzamajām nostrādātajām stundām.
               </p>
             </article>
             <div class="comparison-grid">

@@ -16,7 +16,7 @@ test("2027 standard payroll and company budget", () => {
   assert.equal(r.net, 1478.9);
   assert.equal(r.employerSocial, 471.8);
   assert.equal(r.companyMonthly, 2522.16);
-  assert.equal(r.royaltyNet, 1891.62);
+  assert.equal(r.royaltyNet, 1675.09);
   assert.equal(r.companyAnnual, 30265.92);
 });
 test("NETO reverses BRUTO to the cent", () => {
@@ -37,13 +37,13 @@ test("calendar counts weekday holidays and shortened days", () => {
   const previous = calendar(2026);
   assert.equal(previous.holidays.length, 11);
 });
-test("leave changes hours only, insurance changes budget", () => {
+test("employee budget includes leave; insurance increases budget", () => {
   const a = calculate(base),
     b = calculate({ ...base, vacation: 30 });
   assert.equal(a.companyMonthly, b.companyMonthly);
   assert.equal(a.hours - b.hours, 80);
   assert.equal(a.hours, 1849);
-  assert.equal(a.hourlyGross, a.companyAnnual / a.hours);
+  assert.equal(a.hourlyGross, a.companyAnnual / a.scheduledHours);
   assert.equal(calculate({ ...base, insurance: 0 }).companyMonthly, 2472.16);
 });
 test("2026 allowance differs by 20 euro", () => {
@@ -97,7 +97,7 @@ test("EUR 10,000 BRUTO is supported with annual employer refund", () => {
   assert.equal(r.net, 6813.1);
   assert.equal(r.solidarityRefund, 1336.23);
   assert.equal(r.companyMonthly, 12248.01);
-  assert.equal(r.royaltyNet, 9186.01);
+  assert.equal(r.royaltyNet, 8134.54);
   const inverse = calculate({
     year: 2027,
     mode: "net",
@@ -142,4 +142,37 @@ test("extreme numeric input cannot produce or save non-finite results", () => {
       }),
     /too large/,
   );
+});
+
+test("unpaid time off reduces royalty income without raising the hourly rate", () => {
+  const a = calculate(base);
+  const b = calculate({ ...base, vacation: 30 });
+  assert.equal(a.scheduledHours, 2088);
+  assert.equal(a.hourlyGross, b.hourlyGross);
+  assert.ok(b.royaltyNet < a.royaltyNet);
+  assert.ok(a.royaltyGross < a.companyMonthly);
+});
+test("year changes royalty monthly income in both gross and net modes", () => {
+  for (const mode of ["gross", "net"]) {
+    const a = calculate({
+      ...base,
+      mode,
+      year: 2026,
+      salary: 10000,
+      insurance: 500,
+    });
+    const b = calculate({
+      ...base,
+      mode,
+      year: 2027,
+      salary: 10000,
+      insurance: 500,
+    });
+    assert.notEqual(a.royaltyNet, b.royaltyNet);
+    if (mode === "gross") {
+      assert.equal(a.hourlyGross, b.hourlyGross);
+      assert.equal(a.royaltyNet, 8095.99);
+      assert.equal(b.royaltyNet, 8162.21);
+    }
+  }
 });

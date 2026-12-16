@@ -182,21 +182,26 @@ export function calculate(input) {
       solidarityRefund / 12,
   );
   const companyAnnual = round(companyMonthly * 12),
-    royaltyTax = round(companyMonthly * RATES.royalty),
-    royaltyNet = round(companyMonthly - royaltyTax);
+    scheduledHours = c.weekdays * 8,
+    hourlyGross = companyAnnual / scheduledHours,
+    royaltyGross = round((hourlyGross * hours) / 12),
+    royaltyTax = round(royaltyGross * RATES.royalty),
+    royaltyNet = round(royaltyGross - royaltyTax);
   return {
     ...p,
     ...input,
     calendar: c,
     hours,
     averageHours: hours / 12,
+    scheduledHours,
     solidarityRefund,
     companyMonthly,
     companyAnnual,
+    royaltyGross,
     royaltyTax,
     royaltyNet,
-    hourlyGross: companyAnnual / hours,
-    hourlyNet: (royaltyNet * 12) / hours,
+    hourlyGross,
+    hourlyNet: hourlyGross * (1 - RATES.royalty),
     difference: round(royaltyNet - p.net),
   };
 }

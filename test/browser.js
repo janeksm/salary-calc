@@ -37,7 +37,7 @@ try {
   await page.locator("#salary").fill("2000");
   await page.locator("#insurance").fill("600");
 
-  assert.equal(await page.locator("#royalty-net").textContent(), "€1,891.62");
+  assert.equal(await page.locator("#royalty-net").textContent(), "€1,675.09");
 
   assert.equal(await page.locator("#employee-net").textContent(), "€1,478.90");
 
@@ -110,7 +110,7 @@ try {
   await page.reload();
   await page.locator(".memory summary").click();
   await page.getByRole("button", { name: "Load Offer A", exact: true }).click();
-  assert.equal(await page.locator("#royalty-net").textContent(), "€1,891.62");
+  assert.equal(await page.locator("#royalty-net").textContent(), "€1,675.09");
 
   page.once("dialog", (d) => d.accept());
   await page

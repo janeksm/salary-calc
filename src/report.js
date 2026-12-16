@@ -47,7 +47,7 @@ const n = (v) => v.toFixed(2);
 export function report(r, language = "en") {
   if (language === "lv") return latvianReport(r);
   return `SALARY / SHIFT | ${r.year} | EUR
-Same annual employer budget: employment vs royalty agreement
+Employment vs royalty agreement at the same scheduled hourly company cost
 
 INPUTS
 Monthly ${r.mode === "net" ? "NET" : "GROSS"}: ${n(r.salary)}
@@ -78,14 +78,16 @@ Shortened pre-holiday days: ${r.calendar.shortened.length} hours/year
 Vacation: ${r.vacation} x 8 = ${r.vacation * 8} hours/year
 Hours/year: (${r.calendar.weekdays} - ${r.calendar.holidays.length} - ${r.vacation}) x 8 - ${r.calendar.shortened.length} = ${r.hours}
 Hours/month on average: ${r.hours} / 12 = ${n(r.averageHours)}
-Paid leave is already covered by salary. It reduces working hours, without adding a second leave cost.
+Scheduled hours before time off: ${r.calendar.weekdays} x 8 = ${r.scheduledHours}
+Employee salary covers paid leave. Under the royalty agreement, holidays, shortened hours and vacation are not invoiced.
 
-ROYALTY AGREEMENT AT THE SAME EMPLOYER COST
-Before tax/month: ${n(r.companyMonthly)}
-Tax/month: ${n(r.companyMonthly)} x 25% = ${n(r.royaltyTax)}
-After tax/month: ${n(r.companyMonthly)} - ${n(r.royaltyTax)} = ${n(r.royaltyNet)}
-Before tax/working hour: ${n(r.companyAnnual)} / ${r.hours} = ${n(r.hourlyGross)}
-After tax/working hour: (${n(r.royaltyNet)} x 12) / ${r.hours} = ${n(r.hourlyNet)}
+ROYALTY AGREEMENT WITH UNPAID TIME OFF
+Before tax/working hour: ${n(r.companyAnnual)} / ${r.scheduledHours} = ${n(r.hourlyGross)}
+After tax/working hour: ${n(r.hourlyGross)} x 75% = ${n(r.hourlyNet)}
+Average invoice before tax/month: (${n(r.companyAnnual)} / ${r.scheduledHours}) x ${r.hours} / 12 = ${n(r.royaltyGross)}
+Tax/month: ${n(r.royaltyGross)} x 25% = ${n(r.royaltyTax)}
+After tax/month: ${n(r.royaltyGross)} - ${n(r.royaltyTax)} = ${n(r.royaltyNet)}
+Calculations use the unrounded hourly rate; displayed amounts are rounded to cents.
 Monthly take-home difference: ${n(r.royaltyNet)} - ${n(r.net)} = ${n(r.difference)}
 No personal health insurance purchase is deducted.
 
@@ -105,7 +107,7 @@ ${sources.map(([label, url]) => `${label}: ${url}`).join("\n")}`;
 function latvianReport(r) {
   const n = (value) => value.toFixed(2).replace(".", ",");
   return `SALARY / SHIFT | ${r.year} | EUR
-Darba alga un autoratlīdzība pie vienādām gada izmaksām uzņēmumam
+Darba alga un autoratlīdzība pie vienādām plānotās stundas izmaksām uzņēmumam
 
 IEVADDATI
 Mēneša ${r.mode === "net" ? "NETO" : "BRUTO"}: ${n(r.salary)}
@@ -136,14 +138,16 @@ Pirmssvētku dienu saīsinājumi: ${r.calendar.shortened.length} stundas gadā
 Atvaļinājums: ${r.vacation} × 8 = ${r.vacation * 8} stundas gadā
 Stundas gadā: (${r.calendar.weekdays} - ${r.calendar.holidays.length} - ${r.vacation}) × 8 - ${r.calendar.shortened.length} = ${r.hours}
 Vidēji stundas mēnesī: ${r.hours} / 12 = ${n(r.averageHours)}
-Apmaksātais atvaļinājums un svētki jau ietilpst algā. Tie samazina darba stundas un netiek pieskaitīti izmaksām vēlreiz.
+Plānotās stundas pirms brīvā laika atskaitīšanas: ${r.calendar.weekdays} × 8 = ${r.scheduledHours}
+Darba alga ietver apmaksāto atvaļinājumu un svētkus. Autoratlīdzības rēķinā svētki, saīsinātās stundas un atvaļinājums netiek iekļauti.
 
-AUTORATLĪDZĪBA PIE VIENĀDĀM UZŅĒMUMA IZMAKSĀM
-Pirms nodokļa mēnesī: ${n(r.companyMonthly)}
-Nodoklis mēnesī: ${n(r.companyMonthly)} × 25% = ${n(r.royaltyTax)}
-Pēc nodokļa mēnesī: ${n(r.companyMonthly)} - ${n(r.royaltyTax)} = ${n(r.royaltyNet)}
-Pirms nodokļa par darba stundu: ${n(r.companyAnnual)} / ${r.hours} = ${n(r.hourlyGross)}
-Pēc nodokļa par darba stundu: (${n(r.royaltyNet)} × 12) / ${r.hours} = ${n(r.hourlyNet)}
+AUTORATLĪDZĪBA AR NEAPMAKSĀTU BRĪVO LAIKU
+Pirms nodokļa par darba stundu: ${n(r.companyAnnual)} / ${r.scheduledHours} = ${n(r.hourlyGross)}
+Pēc nodokļa par darba stundu: ${n(r.hourlyGross)} × 75% = ${n(r.hourlyNet)}
+Vidējais rēķins mēnesī pirms nodokļa: (${n(r.companyAnnual)} / ${r.scheduledHours}) × ${r.hours} / 12 = ${n(r.royaltyGross)}
+Nodoklis mēnesī: ${n(r.royaltyGross)} × 25% = ${n(r.royaltyTax)}
+Pēc nodokļa mēnesī: ${n(r.royaltyGross)} - ${n(r.royaltyTax)} = ${n(r.royaltyNet)}
+Aprēķinā izmanto nenoapaļotu stundas likmi; parādītās summas noapaļo līdz centiem.
 Starpība uz rokas mēnesī: ${n(r.royaltyNet)} - ${n(r.net)} = ${n(r.difference)}
 Personīgi pirktas polises izmaksas netiek atskaitītas.
 

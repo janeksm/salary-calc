@@ -2,8 +2,8 @@ export const latvian = {
   "Salary is too large to calculate safely.":
     "Ievadītā alga ir pārāk liela precīzam aprēķinam.",
   "Latvia · EUR": "Latvija · EUR",
-  "SAME COMPANY BUDGET. YOUR COMPARISON.":
-    "TĀS PAŠAS UZŅĒMUMA IZMAKSAS. TAVS SALĪDZINĀJUMS.",
+  "FROM COMPANY COST TO HOURLY INCOME.":
+    "NO UZŅĒMUMA IZMAKSĀM LĪDZ STUNDAS LIKMEI.",
   "Know what your": "Uzzini, cik vari",
   "salary could become.": "saņemt autoratlīdzībā.",
   "Compare employment with": "Salīdzini darba algu un",
@@ -43,11 +43,12 @@ export const latvian = {
     "Saglabāts tikai šajā pārlūkā. Dzēšot vietnes datus, tiks dzēsti arī aprēķini.",
   "With a royalty agreement": "Ar autoratlīdzības līgumu",
   "25% tax": "25% nodoklis",
+  "Average invoice before tax / month": "Vidējais rēķins mēnesī pirms nodokļa",
   "Average take-home / month": "Vidēji uz rokas mēnesī",
   "Before tax / month": "Pirms nodokļa mēnesī",
   "Take-home / working hour": "Uz rokas par darba stundu",
-  "Average monthly income = hourly rate after tax × annual working hours ÷ 12. Actual monthly payments depend on hours worked.":
-    "Vidējais mēneša ienākums = stundas likme pēc nodokļa × gada darba stundas ÷ 12. Faktiskā mēneša samaksa atkarīga no nostrādātajām stundām.",
+  "Time off is unpaid. Hourly rate = annual company cost ÷ scheduled hours before time off. The monthly average uses expected worked hours.":
+    "Brīvais laiks netiek apmaksāts. Stundas likme = gada uzņēmuma izmaksas ÷ plānotās stundas pirms brīvā laika atskaitīšanas. Mēneša vidējo aprēķina no paredzamajām nostrādātajām stundām.",
   "Company budget / month": "Uzņēmuma izmaksas mēnesī",
   "Salary + employer taxes + insurance": "Alga + darba devēja nodokļi + polise",
   "Employee take-home / month": "Darbiniekam uz rokas mēnesī",
@@ -82,8 +83,8 @@ export const latvian = {
   "Salary Shift home": "Salary Shift sākumlapa",
   "Salary comparison": "Algas salīdzinājums",
   Language: "Valoda",
-  "Compare Latvian salary and royalty income at the same employer cost. Private calculations, saved on your device.":
-    "Salīdzini darba algu un autoratlīdzību pie vienādām darba devēja izmaksām. Aprēķini paliek tavā ierīcē.",
+  "Compare employment and royalty income using company costs and unpaid time off. Calculations stay on your device.":
+    "Salīdzini darba algu un autoratlīdzību, ņemot vērā uzņēmuma izmaksas un neapmaksātu brīvo laiku. Aprēķini paliek tavā ierīcē.",
   "Initial estimate: €500/year. Replace with your employer’s actual policy cost.":
     "Sākotnējais pieņēmums: 500 €/gadā. Aizstāj ar darba devēja faktiskajām polises izmaksām.",
   "Payroll net pay is before the personal annual tax settlement. Above €105,300/year, company costs include the employer’s 9.09% solidarity-tax refund on the excess. Personal annual tax adjustments (33% above the threshold and an additional 3% above €200,000, where applicable) are not deducted here.":

@@ -32,6 +32,20 @@ try {
   await page.locator("#salary").fill("11000");
   assert.notEqual(await page.locator("#royalty-net").textContent(), original);
   await page.locator("#salary").fill("10000");
+  for (const mode of ["gross", "net"]) {
+    await page.locator(`[name=mode][value=${mode}]`).check();
+    await page.locator("#year").selectOption("2026");
+    const previous = await page.locator("#royalty-net").textContent();
+    await page.locator("#year").selectOption("2027");
+    assert.notEqual(await page.locator("#royalty-net").textContent(), previous);
+    const income = await page.locator("#royalty-net").textContent();
+    const rate = await page.locator("#hourly-gross").textContent();
+    await page.locator("#vacation").fill("30");
+    assert.notEqual(await page.locator("#royalty-net").textContent(), income);
+    assert.equal(await page.locator("#hourly-gross").textContent(), rate);
+    await page.locator("#vacation").fill("20");
+  }
+  await page.locator("[name=mode][value=gross]").check();
   await page.locator("#breakdown summary").click();
   assert.match(
     await page.locator("#report").inputValue(),
@@ -48,8 +62,14 @@ try {
   await page.locator("#save").click();
   await page.locator("#lang-en").click();
   assert.equal(await page.locator("#input-title").textContent(), "Your salary");
-  assert.doesNotMatch(await page.locator("body").textContent(), /autoratlīdz|\bNETO\b|\bBRUTO\b/);
-  assert.doesNotMatch(await page.locator("#report").inputValue(), /AUTORATLIDZIBA|\bNETO\b|\bBRUTO\b/);
+  assert.doesNotMatch(
+    await page.locator("body").textContent(),
+    /autoratlīdz|\bNETO\b|\bBRUTO\b/,
+  );
+  assert.doesNotMatch(
+    await page.locator("#report").inputValue(),
+    /AUTORATLIDZIBA|\bNETO\b|\bBRUTO\b/,
+  );
   assert.equal(await page.locator("html").getAttribute("lang"), "en");
   assert.equal(await page.locator("#salary").inputValue(), "10000");
   assert.equal(await page.locator("#insurance").inputValue(), "500");
